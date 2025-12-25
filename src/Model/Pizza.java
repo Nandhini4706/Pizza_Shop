@@ -8,14 +8,17 @@ public class Pizza{
         this.pizzaName=pizzaName;
         this.price=price;
     }
-//Getter
+//Getter  Abstraction
 public String getPizzaName(){
+
         return pizzaName;
 }
 public double getPrice(){
+
         return price;
 }
 public double calculateBill(int quantity){
+
         return quantity * price;
 }
 //Method

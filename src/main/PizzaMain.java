@@ -2,12 +2,17 @@ package main;
 
 import Model.Pizza;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class PizzaMain {
     public static void main(String[]args){
         Scanner sc=new Scanner(System.in);
-        Pizza pizza = new Pizza("Veg Pizza", 150);
+        ArrayList<Pizza> pizzaList =new ArrayList<>();
+        pizzaList.add(new Pizza("Veg Pizza",150));
+        pizzaList.add(new Pizza("Cheese Pizza",180));
+        pizzaList.add(new Pizza("Paneer Pizza",200));
+        pizzaList.add(new Pizza("Chicken Pizza",300));
         while(true) {
             System.out.println("-----------MENU----------");
             System.out.println("TO View Menu : 1");
@@ -17,12 +22,34 @@ public class PizzaMain {
 
             switch (choice) {
                 case 1:
-                    System.out.println("Pizza Name  : " +pizza.getPizzaName());
-                    System.out.println("Price       : ₹" +pizza.getPrice());
-                    System.out.println("Enter quantity : ");
-                    int qty=sc.nextInt();
-                    double bill= pizza.calculateBill(qty);
-                    System.out.println("Total Bill  : ₹" +bill);
+                    double totalbill=0;
+                    while(true) {
+                        for (int i = 0; i < pizzaList.size(); i++) {
+                            System.out.println((i + 1) + ". " + pizzaList.get(i).getPizzaName()
+                                    + " - ₹" + pizzaList.get(i).getPrice());
+                        }
+                        System.out.println("Select Pizza Number: ");
+                        int pizzaChoice = sc.nextInt();
+                        Pizza selectpizza = pizzaList.get(pizzaChoice - 1);
+                        System.out.println("Enter quantity: ");
+                        int qty = sc.nextInt();
+                        sc.nextLine();
+                        double bill = selectpizza.calculateBill(qty);
+                        totalbill = totalbill + bill;
+                        System.out.println("Add another pizza? (Yes/No): ");
+                        String name = sc.nextLine();
+                        if (name.equalsIgnoreCase("no")) {
+                            break;
+                        }
+                    }
+                    double gst =totalbill * 0.05;
+                    double finalBill= totalbill+gst;
+                    System.out.println("--------------------------------------------------------");
+                        System.out.println("Pizza Bill: ₹" + totalbill);
+                        System.out.println("gst (%): ₹" + gst);
+                        System.out.println("Total Bill: ₹" + finalBill);
+                    System.out.println("--------------------------------------------------------");
+
                     break;
 
                 case 0:
